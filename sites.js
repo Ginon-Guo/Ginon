@@ -13,9 +13,9 @@ window.GINON_SITES = [
     url: "https://finance.ginonhub.com"
   },
   {
-    id: "review", name: "市场纪事", category: ["A股复盘", "Market Review"],
+    id: "trading", name: "Ginon Trading", category: ["A股复盘", "Market Review"],
     description: ["A 股每日复盘归档：龙头梯队与情绪周期记录。", "Daily A-share market review archive."],
-    detail: ["市场纪事是 A 股复盘子站，归档每日盘面、连板梯队与热点分化，沉淀可回看的市场记忆。", "An archive of daily A-share reviews: leading stocks and sentiment cycles."],
+    detail: ["Ginon Trading（市场纪事）是 A 股复盘子站，归档每日盘面、连板梯队与热点分化，沉淀可回看的市场记忆。", "An archive of daily A-share reviews: leading stocks and sentiment cycles."],
     url: "https://trading-review.ginonhub.com"
   }
 ];
