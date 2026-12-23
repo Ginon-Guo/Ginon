@@ -13,8 +13,8 @@ window.GINON_SITES = [
     url: "https://finance.ginonhub.com"
   },
   {
-    id: "trading", name: "Ginon Trading", category: ["A股复盘", "Market Review"],
-    description: ["A 股每日复盘归档：龙头梯队与情绪周期记录。", "Daily A-share market review archive."],
+    id: "trading", name: "Ginon Trading", category: ["交易复盘", "Trading Review"],
+    description: ["交易复盘归档：龙头梯队与情绪周期记录。", "Trading review archive: market leaders and sentiment cycles."],
     detail: ["Ginon Trading（市场纪事）是 A 股复盘子站，归档每日盘面、连板梯队与热点分化，沉淀可回看的市场记忆。", "An archive of daily A-share reviews: leading stocks and sentiment cycles."],
     url: "https://trading.ginonhub.com",
     backupUrl: "https://trading-review.ginonhub.com"
@@ -27,7 +27,7 @@ window.GINON_SITES = [
   },
   {
     id: "gallery", name: "Ginon Gallery", category: ["摄影作品", "Photography"],
-    description: ["日常摄影：用镜头留住普通日子的光。", "Everyday photography: light from ordinary days."],
+    description: ["摄影扫街：用镜头留住普通日子的光。", "Street photography: light from ordinary days."],
     detail: ["Ginon Gallery 是摄影作品子站（筹备中），陈列日常拍摄的照片与影像。", "Photography gallery (in preparation): photos and visual work from daily life."],
     url: ""
   }
