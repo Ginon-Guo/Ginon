@@ -170,3 +170,30 @@ a:focus-visible, button:focus-visible { outline-color: #626ee4; }
 .art-number { color: #403c68b8; }
 .site-card:active { transform: translateY(-1px) scale(.99); }
 .primary-button:active, .text-button:active, .language:active { transform: scale(.97); }
+
+/* Keep the atmospheric background and hero motion inexpensive while scrolling. */
+body {
+  background-attachment: scroll;
+  background-size: 100% 100vh;
+  background-repeat: no-repeat;
+  background-color: #f4f5fa;
+}
+#form-canvas {
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  transition: translate .22s ease-out;
+  animation: glass-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes glass-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -5px, 0) rotate(1deg); }
+}
+.is-offscreen #form-canvas { animation-play-state: paused; }
+/* Cards use the library's sheen without a full-card backdrop pass.
+   The vendored renderer inserts its material layer as the first child. */
+.site-card.liquid-glass > div:first-child > div {
+  backdrop-filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #form-canvas { animation: none; translate: none; transition: none; will-change: auto; }
+}

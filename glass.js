@@ -35,7 +35,8 @@
     const elements = grid.querySelectorAll(".site-card");
     const enhance = element => {
       cards.push(...attach([element], {
-        cornerRadius: 24, zRadius: 14, button: !reduced.matches
+        cornerRadius: 24, zRadius: 14, button: !reduced.matches,
+        refraction: 0, blurAmount: 0
       }));
     };
     if (matchMedia("(max-width: 650px)").matches && "IntersectionObserver" in window) {
@@ -69,11 +70,21 @@
   transparency.addEventListener("change", refresh);
 
   const links = [...document.querySelectorAll(".desktop-nav a")];
+  let sitesTop=0, aboutTop=0, pageHeight=0, activeLink="";
+  function measureNavigation() {
+    const y=window.scrollY;
+    sitesTop=document.getElementById("sites").getBoundingClientRect().top+y;
+    aboutTop=document.getElementById("about").getBoundingClientRect().top+y;
+    pageHeight=document.documentElement.scrollHeight;
+    updateNavigation();
+  }
   function updateNavigation() {
-    const about = document.getElementById("about").getBoundingClientRect().top;
-    const sites = document.getElementById("sites").getBoundingClientRect().top;
-    const target = location.hash;
-    const active = ["#top", "#sites", "#about"].includes(target) ? target : about < innerHeight * .48 ? "#about" : sites < innerHeight * .48 ? "#sites" : "#top";
+    const y=window.scrollY;
+    const atBottom=y > 0 && y+innerHeight >= pageHeight-2;
+    const marker=y+innerHeight*.48;
+    const active=atBottom || marker >= aboutTop ? "#about" : marker >= sitesTop ? "#sites" : "#top";
+    if (active === activeLink) return;
+    activeLink=active;
     links.forEach(link => {
       if (link.getAttribute("href") === active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -86,7 +97,9 @@
       requestAnimationFrame(() => { updateNavigation(); pending = false; });
     }
   }, { passive: true });
-  addEventListener("hashchange", updateNavigation);
-  updateNavigation();
+  addEventListener("resize", measureNavigation, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(measureNavigation).observe(document.documentElement);
+  if (document.fonts) document.fonts.ready.then(measureNavigation);
+  requestAnimationFrame(measureNavigation);
 })();
 

@@ -24,12 +24,15 @@
   for (let i=0; i<rows; i++) for (let j=0; j<cols; j++) {
     faces.push([i*cols+j, ((i+1)%rows)*cols+j, ((i+1)%rows)*cols+(j+1)%cols, i*cols+(j+1)%cols]);
   }
-  let width=0, height=0, phase=0, px=0, py=0, frame=0, last=0, visible=true;
+  let width=0, height=0;
+  const phase=0, px=0, py=0;
   const clamp = x => Math.max(0, Math.min(1, x));
   const bell = (x, center, spread) => Math.exp(-Math.pow((x-center)/spread, 2));
   function resize() {
-    const box=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1, 1.6);
-    width=box.width; height=box.height;
+    const nextWidth=canvas.clientWidth, nextHeight=canvas.clientHeight;
+    if (width === nextWidth && height === nextHeight) return;
+    width=nextWidth; height=nextHeight;
+    const dpr=Math.min(devicePixelRatio||1, 1.6);
     canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     draw();
@@ -101,33 +104,28 @@
     bubble(width*.18,height*.75,Math.max(3,scale*.045));
     bubble(width*.89,height*.65,Math.max(3,scale*.035));
   }
-  function tick(time) {
-    if (!last) last=time;
-    if (time-last>=(compact ? 80 : 45)) {
-      phase+=Math.min(time-last,100)*.00045;
-      last=time; draw();
-    }
-    frame=requestAnimationFrame(tick);
-  }
-  function motion() {
-    cancelAnimationFrame(frame); last=0;
-    if (!reduced.matches && !document.hidden && visible) frame=requestAnimationFrame(tick);
-    else draw();
-  }
   const hero=canvas.closest(".hero");
+  let pointerFrame=0, nextX=0, nextY=0;
+  function updateParallax() {
+    pointerFrame=0;
+    canvas.style.setProperty("--parallax-x", nextX+"px");
+    canvas.style.setProperty("--parallax-y", nextY+"px");
+  }
   hero.addEventListener("pointermove",event=>{
-    if (reduced.matches) return;
+    if (reduced.matches || event.pointerType !== "mouse") return;
     const rect=hero.getBoundingClientRect();
-    px=(event.clientX-rect.left)/rect.width-.5;
-    py=(event.clientY-rect.top)/rect.height-.5;
+    nextX=((event.clientX-rect.left)/rect.width-.5)*10;
+    nextY=((event.clientY-rect.top)/rect.height-.5)*8;
+    if (!pointerFrame) pointerFrame=requestAnimationFrame(updateParallax);
   });
-  hero.addEventListener("pointerleave",()=>{px=0; py=0;});
+  hero.addEventListener("pointerleave",()=>{
+    nextX=0; nextY=0;
+    if (!pointerFrame) pointerFrame=requestAnimationFrame(updateParallax);
+  });
   new ResizeObserver(resize).observe(canvas);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; motion();}).observe(hero);
+    new IntersectionObserver(([entry])=>hero.classList.toggle("is-offscreen", !entry.isIntersecting)).observe(hero);
   }
-  reduced.addEventListener("change",motion);
-  document.addEventListener("visibilitychange",motion);
-  resize(); motion();
+  resize();
 })();
 
