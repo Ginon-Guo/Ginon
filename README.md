@@ -55,7 +55,7 @@ npm run preview
 
 ## 子站配置
 
-编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。Trading 使用 url 作为主入口，backupUrl 作为过渡备用入口。
+编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。Trading 使用 url 作为主入口；backupUrl 仅保留为过渡记录，门户不展示备用入口。已上线子站在新标签页打开。
 
 ## 页面特性
 
@@ -75,4 +75,5 @@ npm run preview
 ## 第三方许可
 
 LiquidGlass 使用 MIT 许可。Lucide 及其相关许可见 `public/licenses/`。卡片结构参考 [shadcn/ui](https://ui.shadcn.com/docs/components/card)，玻璃材质参考 [Apple 设计指南](https://developer.apple.com/design/human-interface-guidelines/materials)。
+
 

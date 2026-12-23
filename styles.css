@@ -207,7 +207,6 @@ html[lang="en"] .hero h1 { font-size: clamp(34px, 4.1vw, 64px); letter-spacing: 
 .footer-socials .social-link .icon { width: 21px; height: 21px; }
 .footer-socials .social-link.xhs:hover { background: #fff0f2; }
 
-/* Separate the primary site action from the optional backup link. */
 .card-main {
   display: flex;
   flex-direction: column;
@@ -225,15 +224,3 @@ html[lang="en"] .hero h1 { font-size: clamp(34px, 4.1vw, 64px); letter-spacing: 
   outline-offset: -4px;
   border-radius: 22px;
 }
-.card-backup {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 0 18px 10px;
-  border-top: 1px solid #626ee426;
-  color: #505b92;
-  font-size: 12px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.card-backup:hover { color: #303b88; text-decoration: underline; }
