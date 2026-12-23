@@ -2,7 +2,7 @@
 
 Ginon 是个人统一门户。原先承担主站角色的 Blog 归入子站，门户首页负责对外介绍 Ginon，并成为各个独立站点的入口。
 
-- **门户域名（暂定）**：`ginonhub.com` 根域名，尚未部署
+- **门户域名**：`https://ginonhub.com`，已绑定 Vercel
 - **子站域名**：均为 `ginonhub.com` 子域名，天然构成站群
 
 ## 门户构想
@@ -15,7 +15,7 @@ Ginon 是个人统一门户。原先承担主站角色的 Blog 归入子站，�
 |---|---|---|---|
 | Ginon Blog | blog.ginonhub.com | 核心子站 · 内容创作 | 文章、随笔与研究记录，AI / 金融 / 技术探索的长文，是文字主场 |
 | Ginon Finance | finance.ginonhub.com | 财经工具站 | 行情、数据与工具；往工具深度走，不只是导航——工具要带真实数据和判断价值，浅层手工计算器不上站 |
-| Ginon Trading | trading-review.ginonhub.com | A 股复盘归档（市场纪事） | 每日盘面、连板梯队、晋级率与热点分化归档，沉淀可回看的市场记忆 |
+| Ginon Trading | trading.ginonhub.com（主站），trading-review.ginonhub.com（过渡备用） | A 股复盘归档（市场纪事） | 每日盘面、连板梯队、晋级率与热点分化归档，沉淀可回看的市场记忆 |
 | Ginon Travel | travel.ginonhub.com（筹备中） | 旅行记录 | 路线、见闻与沿途的茶与咖啡，记录每一次出发 |
 | Ginon Gallery | gallery.ginonhub.com（筹备中） | 摄影作品 | 日常摄影陈列，用镜头留住普通日子的光 |
 
@@ -33,7 +33,7 @@ Ginon 是个人统一门户。原先承担主站角色的 Blog 归入子站，�
 - **LiquidGlass** 提供液态玻璃材质，组件随项目本地保存
 - **Canvas 2D** 渲染可交互的玻璃几何主视觉
 - **Lucide** 图标路径与响应式 CSS 用于界面元素和移动端布局
-- **Vercel** 作为计划使用的静态托管平台，配置已就绪，尚未部署
+- **Vercel** 托管门户，已绑定 `ginonhub.com`
 
 ## 本地运行
 
@@ -55,7 +55,7 @@ npm run preview
 
 ## 子站配置
 
-编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。
+编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。Trading 使用 url 作为主入口，backupUrl 作为过渡备用入口。
 
 ## 页面特性
 
@@ -66,7 +66,7 @@ npm run preview
 
 ## 待定事项
 
-- [ ] 门户部署到 `ginonhub.com` 根域名（Vercel 项目 + DNS），部署前先完善门户文案
+- [x] 门户部署到 `ginonhub.com` 根域名（Vercel 项目 + DNS）
 - [ ] Hero / About 文案从通用话术换成真实坐标（AI / 金融 / FDE）
 - [ ] 主色决策（蓝灰 / 琥珀 / 深青），作为三站视觉统一的基准
 - [ ] 子站卡片是否展示实时状态（最新文章、最新复盘日期等）
@@ -75,3 +75,4 @@ npm run preview
 ## 第三方许可
 
 LiquidGlass 使用 MIT 许可。Lucide 及其相关许可见 `public/licenses/`。卡片结构参考 [shadcn/ui](https://ui.shadcn.com/docs/components/card)，玻璃材质参考 [Apple 设计指南](https://developer.apple.com/design/human-interface-guidelines/materials)。
+

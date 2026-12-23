@@ -6,14 +6,14 @@
       heroDesc: "Ginon 的个人门户：写 AI 与金融，做财经工具，复盘 A 股龙头，<br class=\"desktop-break\">也记录旅行与日常摄影。五个子站，一个入口。",
       explore: "探索子站", learn: "了解 Ginon", sitesTitle: "探索子站", sitesDesc: "不同方向，同一个 Ginon。",
       aboutTitle: "关于 Ginon", aboutDesc: "Ginon 关注 AI 产业与变现、A 股/美股/加密市场，正在向 FDE（前沿部署工程师）转型——把 Agent 落地到真实业务场景。Blog 是文字主场，Finance 与 Trading 是工具与数据，Travel 与 Gallery 记录生活。各自生长，彼此关联。",
-      footer: "个人门户 · ginonhub.com", backTop: "返回顶部 ↑", profile: "子站介绍", pending: "筹备中，敬请期待", live: "已上线", soon: "筹备中", statSites: "子站矩阵", statLive: "已上线", statSoon: "筹备中", ipTag: "IP 形象 · 本人出镜", follow: "在这些地方找到我", douyin: "抖音", xiaohongshu: "小红书", wechat: "微信公众号", socialPending: "账号链接待配置", visit: "访问子站"
+      footer: "个人门户 · ginonhub.com", backTop: "返回顶部 ↑", profile: "子站介绍", pending: "筹备中，敬请期待", live: "已上线", soon: "筹备中", statSites: "子站矩阵", statLive: "已上线", statSoon: "筹备中", ipTag: "IP 形象 · 本人出镜", follow: "在这些地方找到我", douyin: "抖音", xiaohongshu: "小红书", wechat: "微信公众号", socialPending: "账号链接待配置", visit: "访问子站", backup: "备用入口"
     },
     en: {
       navHome: "Home", navSites: "Sites", navAbout: "About", heroTitle: "Between AI and markets,<br>ideas become products.",
       heroDesc: "The Ginon portal: writing on AI and finance, finance tools, A-share reviews,<br class=\"desktop-break\">plus travel notes and everyday photography. Five sites, one entrance.",
       explore: "Explore sites", learn: "About Ginon", sitesTitle: "Explore the sites", sitesDesc: "Different directions, one Ginon.",
       aboutTitle: "About Ginon", aboutDesc: "Ginon follows AI monetization and the A-share, US and crypto markets, and is transitioning into a Forward Deployed Engineer — landing agents in real business settings. Blog is the writing home; Finance and Trading are tools and data; Travel and Gallery record life.",
-      footer: "Personal portal · ginonhub.com", backTop: "Back to top ↑", profile: "Site profile", pending: "In preparation — coming soon", live: "Live", soon: "Coming soon", statSites: "Sites", statLive: "Live", statSoon: "In preparation", ipTag: "IP character · In person", follow: "Find me here", douyin: "Douyin", xiaohongshu: "Xiaohongshu", wechat: "WeChat Official", socialPending: "Account link coming soon", visit: "Visit site"
+      footer: "Personal portal · ginonhub.com", backTop: "Back to top ↑", profile: "Site profile", pending: "In preparation — coming soon", live: "Live", soon: "Coming soon", statSites: "Sites", statLive: "Live", statSoon: "In preparation", ipTag: "IP character · In person", follow: "Find me here", douyin: "Douyin", xiaohongshu: "Xiaohongshu", wechat: "WeChat Official", socialPending: "Account link coming soon", visit: "Visit site", backup: "Backup site"
     }
   };
   const arrow = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
@@ -109,9 +109,11 @@
     if (window.GinonGlass) window.GinonGlass.clearCards();
     grid.replaceChildren();
     window.GINON_SITES.forEach((site, n) => {
-      const card = document.createElement("button");
-      card.type = "button";
+      const card = document.createElement("article");
       card.className = "site-card";
+      const main = document.createElement("button");
+      main.type = "button";
+      main.className = "card-main";
       const art = document.createElement("span");
       art.className = "card-art";
       art.innerHTML = (artworks[site.id] || artworks.finance) + `<span class="art-number">0${n+1} / GINON</span>`;
@@ -143,11 +145,19 @@
       meta.append(status, domain);
       if (!isLive) card.classList.add("is-soon-card");
       body.append(category, title, desc, meta);
-      card.append(art, body);
-      card.addEventListener("click", () => {
+      main.append(art, body);
+      card.append(main);
+      main.addEventListener("click", () => {
         if (site.url && /^https?:\/\//i.test(site.url)) location.href = site.url;
         else openSite(site);
       });
+      if (site.backupUrl && /^https?:\/\//i.test(site.backupUrl)) {
+        const backup = document.createElement("a");
+        backup.className = "card-backup";
+        backup.href = site.backupUrl;
+        backup.textContent = strings[locale].backup + " · " + new URL(site.backupUrl).hostname + " ↗";
+        card.append(backup);
+      }
       grid.append(card);
     });
     if (window.GinonGlass) window.GinonGlass.applyCards(grid);
