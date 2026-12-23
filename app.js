@@ -89,6 +89,14 @@
   const grid = document.getElementById("site-grid");
   const dialog = document.getElementById("site-dialog");
   const index = () => locale === "zh" ? 0 : 1;
+  const isLiveSite = site => !!(site.url && /^https?:\/\//i.test(site.url));
+  function renderStats() {
+    const sites = window.GINON_SITES || [];
+    const live = sites.filter(isLiveSite).length;
+    document.getElementById("stat-sites").textContent = sites.length;
+    document.getElementById("stat-live").textContent = live;
+    document.getElementById("stat-soon").textContent = sites.length - live;
+  }
   function openSite(site) {
     document.getElementById("dialog-title").textContent = site.name;
     document.getElementById("dialog-desc").textContent = site.detail[index()];
@@ -108,10 +116,11 @@
   function renderCards() {
     if (window.GinonGlass) window.GinonGlass.clearCards();
     grid.replaceChildren();
+    renderStats();
     window.GINON_SITES.forEach((site, n) => {
       const card = document.createElement("article");
       card.className = "site-card";
-      const isLive = !!(site.url && /^https?:\/\//i.test(site.url));
+      const isLive = isLiveSite(site);
       const main = document.createElement(isLive ? "a" : "button");
       if (isLive) {
         main.href = site.url;
