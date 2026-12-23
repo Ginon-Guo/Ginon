@@ -15,7 +15,7 @@ Ginon 是个人统一门户。原先承担主站角色的 Blog 归入子站，�
 |---|---|---|---|
 | Ginon Blog | blog.ginonhub.com | 核心子站 · 内容创作 | 文章、随笔与研究记录，AI / 金融 / 技术探索的长文，是文字主场 |
 | Ginon Finance | finance.ginonhub.com | 财经工具站 | 行情、数据与工具；往工具深度走，不只是导航——工具要带真实数据和判断价值，浅层手工计算器不上站 |
-| Ginon Trading | trading-review.ginonhub.com | A 股复盘归档（市场纪事） | 每日盘面、连板梯队、晋级率与热点分化归档，沉淀可回看的市场记忆 |
+| Ginon Trading | trading.ginonhub.com（备用 trading-review.ginonhub.com） | A 股复盘归档（市场纪事） | 每日盘面、连板梯队、晋级率与热点分化归档，沉淀可回看的市场记忆 |
 | Ginon Travel | travel.ginonhub.com（筹备中） | 旅行记录 | 路线、见闻与沿途的茶与咖啡，记录每一次出发 |
 | Ginon Gallery | gallery.ginonhub.com（筹备中） | 摄影作品 | 日常摄影陈列，用镜头留住普通日子的光 |
 
@@ -33,7 +33,7 @@ Ginon 是个人统一门户。原先承担主站角色的 Blog 归入子站，�
 - **LiquidGlass** 提供液态玻璃材质，组件随项目本地保存
 - **Canvas 2D** 渲染可交互的玻璃几何主视觉
 - **Lucide** 图标路径与响应式 CSS 用于界面元素和移动端布局
-- **Vercel** 静态托管，已部署上线至 ginonhub.com 根域名
+- **Vercel** 托管：静态资源 + Serverless Functions（`api/og.js` 分享图、`api/logo.js` Blog 图标），已部署上线至 ginonhub.com 根域名
 
 ## 本地运行
 
@@ -55,7 +55,7 @@ npm run preview
 
 ## 子站配置
 
-编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。
+编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。Hero 的站点统计（总数 / 已上线 / 筹备中）按 `GINON_SITES` 自动计算，增删站点无需改 HTML。
 
 ## 页面特性
 
@@ -67,9 +67,10 @@ npm run preview
 ## 待定事项
 
 - [x] 门户部署到 `ginonhub.com` 根域名（Vercel + DNS，2026-12-23 上线）
-- [ ] Hero / About 文案从通用话术换成真实坐标（AI / 金融 / FDE）
-- [ ] 主色决策（蓝灰 / 琥珀 / 深青），作为三站视觉统一的基准
-- [ ] 子站卡片是否展示实时状态（最新文章、最新复盘日期等）
+- [x] Hero / About 文案换成真实坐标（AI / 金融 / FDE）
+- [x] 主色决策：定为蓝灰（`glass.css` 覆写 `--paper #f0f2fa` / 强调色 `#5365df`）
+- [ ] 其他子站 UI 向门户视觉层统一（Blog / Finance / Trading）
+- [ ] 子站卡片展示实时状态（最新文章、最新复盘日期等）——已决定延后：待各子站 UI 统一完成后再评估实现
 - [ ] Ginon Travel / Ginon Gallery 建站（域名暂定 travel. / gallery.ginonhub.com，门户卡片已占位）
 
 ## 第三方许可
