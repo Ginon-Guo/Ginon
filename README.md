@@ -16,6 +16,8 @@ Ginon 是个人 IP 品牌的统一门户。原先承担主站角色的 Blog 归�
 | Ginon Blog | blog.ginonhub.com | 个人品牌核心 · 内容创作 | 文章、随笔与研究记录，AI / 金融 / 技术探索的长文，是品牌的文字主场 |
 | Ginon Finance | finance.ginonhub.com | 财经工具站 | 行情、数据与工具；往工具深度走，不只是导航——工具要带真实数据和判断价值，浅层手工计算器不上站 |
 | Ginon Trading | trading-review.ginonhub.com | A 股复盘归档（市场纪事） | 每日盘面、连板梯队、晋级率与热点分化归档，沉淀可回看的市场记忆 |
+| Ginon Travel | travel.ginonhub.com（筹备中） | 旅行记录 | 路线、见闻与沿途的茶与咖啡，记录每一次出发 |
+| Ginon Gallery | gallery.ginonhub.com（筹备中） | 摄影作品 | 日常摄影陈列，用镜头留住普通日子的光 |
 
 站群分工原则：
 
@@ -53,7 +55,7 @@ npm run preview
 
 ## 子站配置
 
-编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前三站均已接入正式地址。
+编辑 `sites.js` 中的 `GINON_SITES` 数组，设置名称、分类、双语描述及完整的 HTTP 或 HTTPS 地址。地址为空时，卡片展示介绍弹窗。双语字段按中文、英文顺序填写。当前 Blog / Finance / Trading 已接入正式地址，Travel / Gallery 为筹备中占位（url 为空，卡片展示介绍弹窗）。
 
 ## 页面特性
 
@@ -68,6 +70,7 @@ npm run preview
 - [ ] Hero / About 文案从通用话术换成真实坐标（AI / 金融 / FDE）
 - [ ] 品牌主色决策（蓝灰 / 琥珀 / 深青），作为三站视觉统一的品牌层基准
 - [ ] 子站卡片是否展示实时状态（最新文章、最新复盘日期等）
+- [ ] Ginon Travel / Ginon Gallery 建站（域名暂定 travel. / gallery.ginonhub.com，门户卡片已占位）
 
 ## 第三方许可
 
