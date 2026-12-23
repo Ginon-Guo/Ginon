@@ -1,0 +1,22 @@
+{
+  "name": "ginon-brand-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "description": "Ginon personal brand portal and subsite directory",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ginon-Guo/Ginon.git"
+  }
+}

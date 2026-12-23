@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f0f2fa">
+  <title>Ginon — 个人数字品牌</title>
+  <meta name="description" content="Ginon 的个人数字品牌门户，连接内容创作、实验探索与实用工具子站。">
+  <meta property="og:title" content="Ginon — 个人数字品牌">
+  <meta property="og:description" content="汇集思考、实验与工具，探索 Ginon 的数字空间。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ginon 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M32 11 25 5H13L5 13v14l8 8h13l9-9V18H21v7h6l-3 3h-9l-3-3v-9l4-4h8l3 3z" fill="currentColor"/></svg>
+        <span>Ginon<span class="brand-period">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#top" data-i18n="navHome" aria-current="page">首页</a>
+        <a href="#sites" data-i18n="navSites">子站导航</a>
+        <a href="#about" data-i18n="navAbout">关于品牌</a>
+      </nav>
+      <button class="language" id="language" type="button" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>
+        <span id="language-label">EN</span>
+      </button>
+    </div>
+  </header>
+  <main id="top" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true">
+        <canvas id="form-canvas"></canvas>
+        <div class="art-caption"><span class="tiny-cross">+</span> FIG. 01 <span class="caption-line"></span> GENERATIVE FORM</div>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow hero-eyebrow"><span class="signal"></span> GINON DIGITAL SPACE</div>
+        <h1 id="hero-title" data-i18n="heroTitle">创造有迹，<br>连接无限。</h1>
+        <p data-i18n="heroDesc">Ginon 的个人数字空间，汇集思考、实验与工具。<br class="desktop-break">从这里，探索持续生长的创作版图。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#sites"><span data-i18n="explore">探索子站</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="text-button" href="#about"><span data-i18n="learn">了解 Ginon</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-index" aria-hidden="true">G / 001</div>
+    </section>
+    <section class="sites-section" id="sites" aria-labelledby="sites-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-eyebrow"><span class="square"></span> 01 / SITE NETWORK</div>
+          <h2 id="sites-title" data-i18n="sitesTitle">探索子站</h2>
+        </div>
+        <p class="section-description" data-i18n="sitesDesc">不同方向，同一个 Ginon。</p>
+      </div>
+      <div class="site-grid" id="site-grid"></div>
+    </section>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="eyebrow section-eyebrow"><span class="square"></span> 02 / ABOUT</div>
+      <div class="about-layout">
+        <h2 id="about-title" data-i18n="aboutTitle">关于 Ginon</h2>
+        <p data-i18n="aboutDesc">Ginon 是一个围绕创作、技术与探索建立的个人数字品牌。这里连接各个独立子站，让内容、实验和实用工具各自生长，也彼此关联。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Ginon<span class="brand-period">.</span></span><span data-i18n="footer">个人数字品牌 · 持续创造中</span><a href="#top" data-i18n="backTop">返回顶部 ↑</a></footer>
+  <dialog id="site-dialog" class="site-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <div class="dialog-content">
+      <button id="close-dialog" class="close-button" type="button" aria-label="关闭 / Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="eyebrow section-eyebrow"><span class="square"></span> SITE PROFILE</div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-desc"></p>
+      <div id="dialog-action"></div>
+    </div>
+  </dialog>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
+
+
+
+
+
