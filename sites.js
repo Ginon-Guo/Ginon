@@ -1,4 +1,4 @@
-/* Ginon 站点矩阵：门户首页连接各子站。url 为子站正式地址。 */
+/* Ginon 站点矩阵：门户首页连接各子站。url 为子站正式地址，空表示筹备中。 */
 window.GINON_SITES = [
   {
     id: "blog", name: "Ginon Blog", category: ["内容创作", "Editorial"],
@@ -17,5 +17,17 @@ window.GINON_SITES = [
     description: ["A 股每日复盘归档：龙头梯队与情绪周期记录。", "Daily A-share market review archive."],
     detail: ["Ginon Trading（市场纪事）是 A 股复盘子站，归档每日盘面、连板梯队与热点分化，沉淀可回看的市场记忆。", "An archive of daily A-share reviews: leading stocks and sentiment cycles."],
     url: "https://trading-review.ginonhub.com"
+  },
+  {
+    id: "travel", name: "Ginon Travel", category: ["旅行记录", "Travel"],
+    description: ["旅行记录：路线、见闻与沿途的茶与咖啡。", "Travel notes: routes, sights, tea and coffee along the way."],
+    detail: ["Ginon Travel 是旅行记录子站（筹备中），记录每一次出发的路线、见闻与感受。", "Travel journal (in preparation): routes, sights and stories from the road."],
+    url: ""
+  },
+  {
+    id: "gallery", name: "Ginon Gallery", category: ["摄影作品", "Photography"],
+    description: ["日常摄影：用镜头留住普通日子的光。", "Everyday photography: light from ordinary days."],
+    detail: ["Ginon Gallery 是摄影作品子站（筹备中），陈列日常拍摄的照片与影像。", "Photography gallery (in preparation): photos and visual work from daily life."],
+    url: ""
   }
 ];
