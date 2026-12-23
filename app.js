@@ -2,18 +2,18 @@
   "use strict";
   const strings = {
     zh: {
-      navHome: "首页", navSites: "子站导航", navAbout: "关于品牌", heroTitle: "创造有迹，<br>连接无限。",
-      heroDesc: "Ginon 的个人数字空间，汇集思考、实验与工具。<br class=\"desktop-break\">从这里，探索持续生长的创作版图。",
+      navHome: "首页", navSites: "子站导航", navAbout: "About Me", heroTitle: "在 AI 与市场之间，<br>把想法做成产品。",
+      heroDesc: "Ginon 的个人门户：写 AI 与金融，做财经工具，复盘 A 股龙头，<br class=\"desktop-break\">也记录旅行与日常摄影。五个子站，一个入口。",
       explore: "探索子站", learn: "了解 Ginon", sitesTitle: "探索子站", sitesDesc: "不同方向，同一个 Ginon。",
-      aboutTitle: "关于 Ginon", aboutDesc: "Ginon 是一个围绕创作、技术与探索建立的个人数字品牌。这里连接各个独立子站，让内容、实验和实用工具各自生长，也彼此关联。",
-      footer: "个人数字品牌 · 持续创造中", backTop: "返回顶部 ↑", profile: "子站介绍", pending: "站点地址待配置", visit: "访问子站"
+      aboutTitle: "关于 Ginon", aboutDesc: "Ginon 关注 AI 产业与变现、A 股/美股/加密市场，正在向 FDE（前沿部署工程师）转型——把 Agent 落地到真实业务场景。Blog 是文字主场，Finance 与 Trading 是工具与数据，Travel 与 Gallery 记录生活。各自生长，彼此关联。",
+      footer: "个人门户 · ginonhub.com", backTop: "返回顶部 ↑", profile: "子站介绍", pending: "筹备中，敬请期待", live: "已上线", soon: "筹备中", statSites: "子站矩阵", statLive: "已上线", statSoon: "筹备中", ipTag: "IP 形象 · 本人出镜", follow: "在这些地方找到我", douyin: "抖音", xiaohongshu: "小红书", wechat: "微信公众号", socialPending: "账号链接待配置", visit: "访问子站"
     },
     en: {
-      navHome: "Home", navSites: "Sites", navAbout: "About", heroTitle: "Create with intent.<br>Connect without limits.",
-      heroDesc: "Ginon is a personal digital space for ideas, experiments and tools.<br class=\"desktop-break\">Explore a growing collection of creative work.",
+      navHome: "Home", navSites: "Sites", navAbout: "About", heroTitle: "Between AI and markets,<br>ideas become products.",
+      heroDesc: "The Ginon portal: writing on AI and finance, finance tools, A-share reviews,<br class=\"desktop-break\">plus travel notes and everyday photography. Five sites, one entrance.",
       explore: "Explore sites", learn: "About Ginon", sitesTitle: "Explore the sites", sitesDesc: "Different directions, one Ginon.",
-      aboutTitle: "About Ginon", aboutDesc: "Ginon is a personal digital brand built around creativity, technology and exploration. Its independent sites bring together writing, experiments and useful tools.",
-      footer: "Personal digital brand · Always creating", backTop: "Back to top ↑", profile: "Site profile", pending: "Site URL has not been configured", visit: "Visit site"
+      aboutTitle: "About Ginon", aboutDesc: "Ginon follows AI monetization and the A-share, US and crypto markets, and is transitioning into a Forward Deployed Engineer — landing agents in real business settings. Blog is the writing home; Finance and Trading are tools and data; Travel and Gallery record life.",
+      footer: "Personal portal · ginonhub.com", backTop: "Back to top ↑", profile: "Site profile", pending: "In preparation — coming soon", live: "Live", soon: "Coming soon", statSites: "Sites", statLive: "Live", statSoon: "In preparation", ipTag: "IP character · In person", follow: "Find me here", douyin: "Douyin", xiaohongshu: "Xiaohongshu", wechat: "WeChat Official", socialPending: "Account link coming soon", visit: "Visit site"
     }
   };
   const arrow = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
@@ -37,7 +37,7 @@
       </g>
       <path d="m209 45 15 7-10 6-15-7z" fill="#ffffff"/>
     </svg>`,
-    lab: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    trading: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="lab-bg"><stop stop-color="#bce8f1"/><stop offset="1" stop-color="#79addc"/></radialGradient>
         <linearGradient id="lab-line" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#f5ffff"/><stop offset="1" stop-color="#947ada"/></linearGradient>
@@ -51,7 +51,7 @@
         <ellipse cx="210" cy="79" rx="88" ry="24" transform="rotate(-20 210 79)" stroke-width="1.6"/>
       </g><circle cx="286" cy="50" r="3.5" fill="#ffffff"/>
     </svg>`,
-    tools: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    finance: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="tools-bg" x2="1" y2="1"><stop stop-color="#f6d3b5"/><stop offset="1" stop-color="#eaa58b"/></linearGradient>
         <linearGradient id="cube-top" x2="1" y2="1"><stop stop-color="#fff5de"/><stop offset="1" stop-color="#ffbe93"/></linearGradient>
@@ -66,6 +66,22 @@
       <path fill="url(#tools-bg)" d="M0 0h420v160H0z"/><path fill="url(#tools-grid)" d="M0 0h420v160H0z"/>
       <g transform="translate(148 62)"><use href="#cube"/><use href="#cube" x="58"/><use href="#cube" x="29" y="-32"/></g>
       <path d="m131 96 15-8m-8 14 15-8" stroke="#ffffff" stroke-width="2"/>
+    </svg>`,
+    travel: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="travel-bg" x2="1" y2="1"><stop stop-color="#a8d8c8"/><stop offset="1" stop-color="#5fa8a0"/></linearGradient>
+      <pattern id="travel-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".13"/></pattern></defs>
+      <path fill="url(#travel-bg)" d="M0 0h420v160H0z"/><path fill="url(#travel-grid)" d="M0 0h420v160H0z"/>
+      <circle cx="322" cy="42" r="17" fill="#fff3d6"/>
+      <path d="M0 160 120 66l62 52 58-66 96 74 84-48v82z" fill="#2e6f6a" opacity=".85"/>
+      <path d="M0 160 96 92l70 46 64-58 110 80z" fill="#1f4f4c"/>
+      <path d="M52 138c60-34 118-8 176-30s104-44 140-40" fill="none" stroke="#ffe9b8" stroke-width="2.4" stroke-dasharray="7 7" stroke-linecap="round"/>
+    </svg>`,
+    gallery: `<svg viewBox="0 0 420 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="gallery-bg" x2="1" y2="1"><stop stop-color="#e8c9d8"/><stop offset="1" stop-color="#b07ba6"/></linearGradient>
+      <pattern id="gallery-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".13"/></pattern></defs>
+      <path fill="url(#gallery-bg)" d="M0 0h420v160H0z"/><path fill="url(#gallery-grid)" d="M0 0h420v160H0z"/>
+      <g transform="rotate(-6 170 80)"><rect x="108" y="34" width="124" height="96" rx="6" fill="#fdf8f4"/><rect x="118" y="44" width="104" height="62" fill="#8fb8c9"/><circle cx="196" cy="62" r="10" fill="#ffe9b8"/><path d="M118 106l34-30 26 20 20-14 24 24z" fill="#4a7a8c"/></g>
+      <g transform="rotate(7 292 84)"><rect x="238" y="40" width="108" height="88" rx="6" fill="#fdf8f4"/><rect x="247" y="49" width="90" height="54" fill="#d9a7bd"/><circle cx="316" cy="64" r="8" fill="#fff3d6"/><path d="M247 103l28-24 22 16 16-12 24 20z" fill="#8c5a78"/></g>
     </svg>`
   };
   let locale = "zh";
@@ -98,7 +114,7 @@
       card.className = "site-card";
       const art = document.createElement("span");
       art.className = "card-art";
-      art.innerHTML = (artworks[site.id] || artworks.tools) + `<span class="art-number">0${n+1} / GINON</span>`;
+      art.innerHTML = (artworks[site.id] || artworks.finance) + `<span class="art-number">0${n+1} / GINON</span>`;
       const body = document.createElement("span");
       body.className = "card-body";
       const category = document.createElement("span");
@@ -115,7 +131,18 @@
       const desc = document.createElement("span");
       desc.className = "card-desc";
       desc.textContent = site.description[index()];
-      body.append(category, title, desc);
+      const meta = document.createElement("span");
+      meta.className = "card-meta";
+      const status = document.createElement("span");
+      const isLive = !!(site.url && /^https?:\/\//i.test(site.url));
+      status.className = "card-status" + (isLive ? " is-live" : " is-soon");
+      status.textContent = isLive ? strings[locale].live : strings[locale].soon;
+      const domain = document.createElement("span");
+      domain.className = "card-domain";
+      domain.textContent = isLive ? site.url.replace(/^https?:\/\//, "") : site.id + ".ginonhub.com";
+      meta.append(status, domain);
+      if (!isLive) card.classList.add("is-soon-card");
+      body.append(category, title, desc, meta);
       card.append(art, body);
       card.addEventListener("click", () => {
         if (site.url && /^https?:\/\//i.test(site.url)) location.href = site.url;
@@ -127,7 +154,7 @@
   }
   function renderLanguage() {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-    document.title = locale === "zh" ? "Ginon — 个人数字品牌" : "Ginon — Personal Digital Brand";
+    document.title = locale === "zh" ? "Ginon — 个人门户" : "Ginon — Personal Portal";
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const value = strings[locale][el.dataset.i18n];
       if (value) el.innerHTML = value;
@@ -139,6 +166,18 @@
     locale = locale === "zh" ? "en" : "zh";
     try { localStorage.setItem("ginon-language", locale); } catch (_) {}
     renderLanguage();
+  });
+  document.querySelectorAll(".social-link").forEach(link => {
+    link.addEventListener("click", event => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#") {
+        event.preventDefault();
+        document.getElementById("dialog-title").textContent = link.getAttribute("aria-label") || link.textContent.trim();
+        document.getElementById("dialog-desc").textContent = strings[locale].socialPending;
+        document.getElementById("dialog-action").replaceChildren();
+        dialog.showModal();
+      }
+    });
   });
   document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });

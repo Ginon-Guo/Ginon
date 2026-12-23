@@ -3,7 +3,7 @@ window.GINON_SITES = [
   {
     id: "blog", name: "Ginon Blog", category: ["内容创作", "Editorial"],
     description: ["思考与记录：AI、金融与技术探索的长文。", "Essays on AI, finance and technology."],
-    detail: ["Ginon Blog 是内容子站，发布文章、随笔与研究记录，是个人品牌的文字主场。", "The editorial space for articles, essays and research notes."],
+    detail: ["Ginon Blog 是内容子站，发布文章、随笔与研究记录，是文字主场。", "The editorial space for articles, essays and research notes."],
     url: "https://blog.ginonhub.com"
   },
   {
