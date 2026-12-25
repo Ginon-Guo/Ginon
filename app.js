@@ -92,7 +92,7 @@
   const isLiveSite = site => !!(site.url && /^https?:\/\//i.test(site.url));
   function renderStats() {
     const sites = window.GINON_SITES || [];
-    const live = sites.filter(isLiveSite).length;
+    const live = sites.filter(s => isLiveSite(s) || s.statusLabel).length;
     document.getElementById("stat-sites").textContent = sites.length;
     document.getElementById("stat-live").textContent = live;
     document.getElementById("stat-soon").textContent = sites.length - live;
@@ -109,7 +109,7 @@
       link.textContent = strings[locale].visit;
       action.append(link);
     } else {
-      action.textContent = strings[locale].pending;
+      action.textContent = site.pendingLabel ? site.pendingLabel[index()] : strings[locale].pending;
     }
     dialog.showModal();
   }
@@ -155,10 +155,10 @@
       meta.className = "card-meta";
       const status = document.createElement("span");
       status.className = "card-status" + (isLive ? " is-live" : " is-soon");
-      status.textContent = isLive ? strings[locale].live : strings[locale].soon;
+      status.textContent = site.statusLabel ? site.statusLabel[index()] : (isLive ? strings[locale].live : strings[locale].soon);
       const domain = document.createElement("span");
       domain.className = "card-domain";
-      domain.textContent = isLive ? site.url.replace(/^https?:\/\//, "") : site.id + ".ginonhub.com";
+      domain.textContent = site.domainLabel ? site.domainLabel[index()] : (isLive ? site.url.replace(/^https?:\/\//, "") : site.id + ".ginonhub.com");
       meta.append(status, domain);
       if (!isLive) card.classList.add("is-soon-card");
       body.append(category, title, desc, meta);
