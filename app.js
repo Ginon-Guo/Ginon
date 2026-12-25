@@ -201,3 +201,18 @@
 })();
 
 
+
+// 顶部优惠轮播
+(function(){
+  const track=document.getElementById("promo-track"), dots=document.getElementById("promo-dots");
+  if(!track||!dots) return;
+  const n=track.children.length; let i=0, timer;
+  for(let k=0;k<n;k++){const b=document.createElement("button");b.setAttribute("aria-label","第"+(k+1)+"张");b.onclick=()=>{go(k);restart()};dots.append(b)}
+  function go(k){i=(k+n)%n;track.style.transform="translateX(-"+i*100+"%)";[...dots.children].forEach((d,j)=>d.classList.toggle("active",j===i))}
+  function restart(){clearInterval(timer);timer=setInterval(()=>go(i+1),4500)}
+  track.addEventListener("mouseenter",()=>clearInterval(timer));
+  track.addEventListener("mouseleave",restart);
+  let sx=null; track.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+  track.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null;restart()},{passive:true});
+  go(0); restart();
+})();
