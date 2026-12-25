@@ -22,8 +22,8 @@ window.GINON_SITES = [
   {
     id: "planet", name: "Agent玩转计划", category: ["知识星球", "Community"],
     description: ["知识星球：一步一步带你把 Muse 用成第二团队。", "A community teaching Muse workflows step by step."],
-    detail: ["Agent玩转计划是我的知识星球：五步路线从认识 Agent、接工具、建看板到让它自己干活，每周拆一个真实工作流案例，配置和模板直接抄。创始价 50 元，满 100 人涨到 99。在知识星球 App 搜索「Agent玩转计划」加入。", "My Knowledge Planet community: a five-step path to turning Muse into your second team, with a real workflow teardown every week. Founding price 50 CNY. Search Agent玩转计划 in the Knowledge Planet app to join."],
-    url: "https://t.zsxq.com/ondnB", statusLabel: ["已开放", "Open"], domainLabel: ["知识星球 · 创始价50元", "Knowledge Planet · 50 CNY"], pendingLabel: ["在知识星球 App 搜索「Agent玩转计划」加入", "Search Agent玩转计划 in the Knowledge Planet app"]
+    detail: ["Agent玩转计划是我的知识星球：五步路线从认识 Agent、接工具、建看板到让它自己干活，每周拆一个真实工作流案例，配置和模板直接抄。创始价 50 元，满 100 人涨到 99。新人优惠券：https://t.zsxq.com/ondnB", "My Knowledge Planet community: a five-step path to turning Muse into your second team, with a real workflow teardown every week. Founding price 50 CNY. Search Agent玩转计划 in the Knowledge Planet app to join."],
+    url: "https://t.zsxq.com/iHRBd", statusLabel: ["已开放", "Open"], domainLabel: ["知识星球 · 创始价50元", "Knowledge Planet · 50 CNY"], pendingLabel: ["在知识星球 App 搜索「Agent玩转计划」加入", "Search Agent玩转计划 in the Knowledge Planet app"]
   },
   {
     id: "travel", name: "Ginon Travel", category: ["旅行记录", "Travel"],
